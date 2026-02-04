@@ -1,0 +1,117 @@
+{
+  "name": "openagent-pro",
+  "publisher": "MahamaneTechLab",
+  "displayName": "OpenAgent Pro",
+  "description": "Agent IA multi-domaine (Web, Mobile, ML) avec recherche Web et Mémoire",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "scripts": {
+    "compile": "tsc -p tsconfig.json",
+    "watch": "tsc -p tsconfig.json -w"
+  },
+  "activationEvents": [
+    "onView:openagent-chat-view",
+    "onCommand:openagent.clearMemory"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "openagent-sidebar-view",
+          "title": "OpenAgent",
+          "icon": "$(robot)"
+        }
+      ]
+    },
+    "views": {
+      "openagent-sidebar-view": [
+        {
+          "type": "webview",
+          "id": "openagent-chat-view",
+          "name": "Chat & Mémoire"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "openagent.clearMemory",
+        "title": "Effacer la mémoire de l'Agent",
+        "icon": "$(trash)"
+      }
+    ],
+    "configuration": {
+      "title": "OpenAgent",
+      "properties": {
+        "openagent.model": {
+          "type": "string",
+          "default": "qwen2.5-coder:7b",
+          "description": "Modèle Ollama à utiliser."
+        },
+        "openagent.ollamaUrl": {
+          "type": "string",
+          "default": "http://localhost:11434/api/chat",
+          "description": "URL du serveur Ollama (endpoint /api/chat)."
+        },
+        "openagent.enableWebSearch": {
+          "type": "boolean",
+          "default": true,
+          "description": "Active la recherche web automatique."
+        },
+        "openagent.searchKeywords": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["cherche", "trouve", "actualité", "doc", "version", "poids", "web"],
+          "description": "Mots-clés déclenchant la recherche web."
+        },
+        "openagent.webSearchTimeoutMs": {
+          "type": "number",
+          "default": 6000,
+          "minimum": 1000,
+          "description": "Timeout en ms pour la recherche web."
+        },
+        "openagent.ollamaTimeoutMs": {
+          "type": "number",
+          "default": 30000,
+          "minimum": 1000,
+          "description": "Timeout en ms pour l'appel à Ollama."
+        },
+        "openagent.maxHistory": {
+          "type": "number",
+          "default": 50,
+          "minimum": 10,
+          "description": "Nombre maximum de messages conservés en mémoire."
+        },
+        "openagent.ollamaMaxRetries": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "description": "Nombre de tentatives supplémentaires pour l'appel à Ollama."
+        },
+        "openagent.webSearchMaxRetries": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "description": "Nombre de tentatives supplémentaires pour la recherche web."
+        },
+        "openagent.retryBaseDelayMs": {
+          "type": "number",
+          "default": 500,
+          "minimum": 100,
+          "description": "Délai de base (ms) pour le backoff exponentiel des retries."
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "axios": "^1.13.4",
+    "cheerio": "^1.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.2.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.9.3"
+  }
+}
